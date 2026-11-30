@@ -5,7 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { DEFAULT_REGION_SLUG } from "@/lib/data";
 import { safeNextPath } from "@/lib/listings";
-import { createClient } from "@/lib/supabase/client";
+import { getClient } from "@/lib/supabase/client";
 
 export function LoginForm() {
   const params = useSearchParams();
@@ -25,7 +25,7 @@ export function LoginForm() {
     }
     setError(null);
     setState("checking");
-    const supabase = createClient();
+    const supabase = await getClient();
 
     const { data: eligible, error: rpcError } = await supabase.rpc("email_is_eligible", { email: address });
     if (rpcError) {

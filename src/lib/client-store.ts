@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { createClient } from "./supabase/client";
+import { getClient } from "./supabase/client";
 
 /**
  * Small client-side stores for per-viewer UI state: who is signed in, which
@@ -26,20 +26,21 @@ function emit(next: Partial<State>) {
 }
 
 async function loadSaved(userId: string) {
-  const { data } = await createClient().from("saved_listings").select("listing_id").eq("user_id", userId);
+  const { data } = await (await getClient()).from("saved_listings").select("listing_id").eq("user_id", userId);
   if (state.userId === userId) emit({ saved: new Set((data ?? []).map((r) => r.listing_id)) });
 }
 
 function start() {
   if (started) return;
   started = true;
-  const supabase = createClient();
-  supabase.auth.onAuthStateChange((_event, session) => {
-    const userId = session?.user.id ?? null;
-    if (userId === state.userId) return;
-    emit({ userId, saved: new Set() });
-    if (userId) void loadSaved(userId);
-  });
+  void getClient().then((supabase) =>
+    supabase.auth.onAuthStateChange((_event, session) => {
+      const userId = session?.user.id ?? null;
+      if (userId === state.userId) return;
+      emit({ userId, saved: new Set() });
+      if (userId) void loadSaved(userId);
+    }),
+  );
 }
 
 function subscribe(listener: () => void) {
@@ -67,7 +68,7 @@ export function useSaved() {
     savedCount: saved.size,
     /** Returns false when the viewer must sign in first. */
     toggleSaved: async (id: string): Promise<boolean> => {
-      const supabase = createClient();
+      const supabase = await getClient();
       // Session may still be loading right after page load; check before treating as signed out.
       const uid = userId ?? (userId === undefined ? (await supabase.auth.getSession()).data.session?.user.id : null);
       if (!uid) return false;

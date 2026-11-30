@@ -37,7 +37,7 @@ export function TopBar({ regionSlug, crumbs = [] }: { regionSlug?: string; crumb
             </span>
           ))}
         </nav>
-        <nav aria-label="Account" className="flex items-center gap-3 text-[13px]">
+        <nav aria-label="Account" className="links flex items-center gap-3 text-[13px]">
           <Link href={`/${r}/post`}>post</Link>
           <Link href={`/account?region=${r}`}>account</Link>
           <Link href={`/${r}/saved`}>favorites</Link>
@@ -50,7 +50,7 @@ export function TopBar({ regionSlug, crumbs = [] }: { regionSlug?: string; crumb
 export function Footer() {
   return (
     <footer className="mx-auto mt-10 max-w-6xl border-t border-rule px-3 py-4 text-[12px] text-zinc-500">
-      <nav className="flex flex-wrap gap-x-3 gap-y-1">
+      <nav className="links flex flex-wrap gap-x-3 gap-y-1">
         <span>© 2026 SchoolYard</span>
         <Link href="/about">about</Link>
         <Link href="/about#safety">safety</Link>

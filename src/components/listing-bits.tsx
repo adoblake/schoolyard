@@ -49,17 +49,31 @@ const CATEGORY_ICONS: Record<Category, LucideIcon> = {
 export function ListingImage({
   listing,
   className,
-  src = listing.photos[0],
+  thumb = false,
+  src = (thumb && listing.thumbnail) || listing.photos[0],
 }: {
-  listing: Pick<Listing, "title" | "category" | "photos">;
+  listing: Pick<Listing, "title" | "category" | "photos" | "thumbnail">;
   className?: string;
+  /** Use the small gallery copy of the first photo when there is one. */
+  thumb?: boolean;
   src?: string;
 }) {
   if (src) {
+    const full = listing.photos[0];
     return (
       // Uploads are already resized in the browser, so a plain <img> is fine.
       // eslint-disable-next-line @next/next/no-img-element
-      <img src={src} alt={listing.title} loading="lazy" className={cn("bg-zinc-100 object-cover", className)} />
+      <img
+        src={src}
+        alt={listing.title}
+        loading="lazy"
+        decoding="async"
+        // Fall back to the full photo if a thumbnail is missing.
+        onError={(e) => {
+          if (full && e.currentTarget.src !== full) e.currentTarget.src = full;
+        }}
+        className={cn("bg-zinc-100 object-cover", className)}
+      />
     );
   }
   const Icon = CATEGORY_ICONS[listing.category];

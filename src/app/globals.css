@@ -47,6 +47,30 @@
   button {
     cursor: pointer;
   }
+  input[type="checkbox"],
+  input[type="radio"] {
+    width: 18px;
+    height: 18px;
+  }
+  /* Links inside running text are underlined so they don't rely on color alone. */
+  p a {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+}
+
+/*
+ * Lists of links (directory, campuses, footer) stay dense on desktop like a
+ * classifieds page; on phones each link gets a 24px-tall tap target.
+ */
+@media (max-width: 767px) {
+  .links a {
+    min-height: 24px;
+    line-height: 24px;
+  }
+  .links a:not(.block) {
+    display: inline-block;
+  }
 }
 
 /* Gray header bar used for directory sections and boxes. */
@@ -67,6 +91,7 @@
   padding: 4px 12px;
   font-size: 14px;
   line-height: 1.4;
+  text-decoration: none;
 }
 .btn:hover {
   background: #e6e6e6;

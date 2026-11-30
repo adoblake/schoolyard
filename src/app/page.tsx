@@ -19,7 +19,7 @@ export default function Home() {
             <Wordmark size="lg" />
             <p className="mt-1 text-zinc-600">{TAGLINE}</p>
           </div>
-          <nav className="flex gap-3 text-[13px]">
+          <nav className="links flex gap-3 text-[13px]">
             <Link href="/about">about</Link>
             <Link href="/schools">for schools</Link>
             <Link href="/login">log in</Link>
@@ -32,7 +32,7 @@ export default function Home() {
             <div className="mt-3 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               <section>
                 <h2 className="mb-1 font-bold">Arizona</h2>
-                <ul className="space-y-1">
+                <ul className="links space-y-1">
                   {REGIONS.map((r) => (
                     <li key={r.slug}>
                       <Link href={`/${r.slug}`} className="text-[15px]">

@@ -62,6 +62,8 @@ export type Listing = {
   status: ListingStatus;
   /** Public photo URLs, in display order. */
   photos: string[];
+  /** Small version of the first photo for result galleries. */
+  thumbnail?: string;
 };
 
 export type SortOrder = "newest" | "price-asc" | "price-desc";

@@ -45,7 +45,7 @@ export function ResultGallery({ listings }: { listings: Listing[] }) {
         return (
           <li key={l.id} className="relative border border-zinc-200">
             <Link href={href(l)} className="block">
-              <ListingImage listing={l} className="aspect-[4/3] w-full" />
+              <ListingImage listing={l} thumb className="aspect-[4/3] w-full" />
               {price && (
                 <span className="absolute left-1 top-1 bg-black/75 px-1.5 text-[13px] font-bold text-white">{price}</span>
               )}

@@ -57,7 +57,7 @@ export default function BrandPage() {
             </div>
             <div className="flex items-center justify-center border border-rule bg-brand p-6">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/brand/schoolyard-logo-white.svg" alt="schoolyard logo in white" className="h-10 w-auto" />
+              <img src="/brand/schoolyard-logo-white.svg" alt="schoolyard logo in white" width={260} height={48} className="h-10 w-auto" />
             </div>
             <div className="flex items-center justify-center gap-5 border border-rule p-6">
               <BookMark className="h-16 w-16" title="book mark" />

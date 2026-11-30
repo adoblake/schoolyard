@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { createClient } from "@/lib/supabase/client";
+import { getClient } from "@/lib/supabase/client";
 
 const ROLES = [
   { value: "student", label: "student" },
@@ -25,7 +25,7 @@ export function CampusRequestForm({ defaultRole = "student" }: { defaultRole?: (
     if (email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) return setError("That email doesn't look right.");
     setError(null);
     setStatus("sending");
-    const { error } = await createClient()
+    const { error } = await (await getClient())
       .from("campus_requests")
       .insert({
         school_name: school.trim(),

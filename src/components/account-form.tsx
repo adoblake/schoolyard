@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { getSchoolName } from "@/lib/data";
-import { createClient } from "@/lib/supabase/client";
+import { getClient } from "@/lib/supabase/client";
 
 type Profile = { id: string; email: string | null; displayName: string; schoolId: string | null; verifiedDomain: string | null };
 
@@ -14,7 +14,7 @@ export function LogOutButton() {
       type="button"
       className="text-link"
       onClick={async () => {
-        await createClient().auth.signOut();
+        await (await getClient()).auth.signOut();
         router.push("/");
         router.refresh();
       }}
@@ -39,7 +39,7 @@ export function AccountForm({ profile, schoolIds, next }: { profile: Profile; sc
     if (!schoolId) return setError("Pick your campus.");
     setError(null);
     startTransition(async () => {
-      const { error } = await createClient()
+      const { error } = await (await getClient())
         .from("profiles")
         .update({ display_name: name.trim(), school_id: schoolId })
         .eq("id", profile.id);

@@ -2,7 +2,7 @@ import "server-only";
 import { getSection } from "./categories";
 import { toPrefixTsQuery } from "./listings";
 import { createClient, createPublicClient } from "./supabase/server";
-import { photoUrl } from "./supabase/env";
+import { photoUrl, thumbPath } from "./supabase/env";
 import type { Listing, ListingFilters } from "./types";
 
 /** Columns + joins needed to build a Listing. */
@@ -31,6 +31,7 @@ type ListingRow = {
 };
 
 export function toListing(row: ListingRow): Listing {
+  const photoPaths = [...row.listing_photos].sort((a, b) => a.position - b.position).map((p) => p.storage_path);
   return {
     id: row.id,
     regionSlug: row.region_slug,
@@ -46,7 +47,8 @@ export function toListing(row: ListingRow): Listing {
     sellerDomain: row.seller?.verified_domain ?? null,
     postedAt: row.created_at,
     status: row.status,
-    photos: [...row.listing_photos].sort((a, b) => a.position - b.position).map((p) => photoUrl(p.storage_path)),
+    photos: photoPaths.map(photoUrl),
+    thumbnail: photoPaths[0] ? photoUrl(thumbPath(photoPaths[0])) : undefined,
   };
 }
 

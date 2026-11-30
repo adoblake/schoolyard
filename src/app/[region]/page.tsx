@@ -22,7 +22,7 @@ export default async function RegionHome({ params }: PageProps<"/[region]">) {
         {/* Left column, top: logo, post, account, search. (On phones this comes first, then the directory.) */}
         <aside className="space-y-3 text-[13px] md:col-start-1 md:row-start-1">
           <Wordmark href="/" size="lg" />
-          <div className="space-y-1">
+          <div className="links space-y-1">
             <Link href={`/${slug}/post`} className="block text-[15px] font-bold">
               create a posting
             </Link>
@@ -54,7 +54,7 @@ export default async function RegionHome({ params }: PageProps<"/[region]">) {
                   <Link href={`${search}?section=${section.id}`}>{section.label}</Link>
                 </h2>
                 <ul
-                  className={`mt-1.5 grid gap-x-4 gap-y-0.5 text-[14px] ${
+                  className={`links mt-1.5 grid gap-x-4 gap-y-0.5 text-[14px] ${
                     section.categories.length > 4 ? "grid-cols-2" : "grid-cols-1"
                   }`}
                 >
@@ -73,7 +73,7 @@ export default async function RegionHome({ params }: PageProps<"/[region]">) {
         <aside className="space-y-3 text-[13px] md:col-start-1 md:row-start-2">
           <div>
             <h2 className="bar text-[12px]">campuses</h2>
-            <ul className="mt-1 space-y-0.5">
+            <ul className="links mt-1 space-y-0.5">
               {region.schools.map((s) => (
                 <li key={s.id}>
                   <Link href={`${search}?school=${s.id}`}>{s.name}</Link>
@@ -81,7 +81,7 @@ export default async function RegionHome({ params }: PageProps<"/[region]">) {
               ))}
             </ul>
           </div>
-          <div className="space-y-0.5">
+          <div className="links space-y-0.5">
             <Link href="/about" className="block">
               about SchoolYard
             </Link>
@@ -107,7 +107,7 @@ export default async function RegionHome({ params }: PageProps<"/[region]">) {
         <aside className="space-y-3 text-[13px] md:col-start-3 md:row-span-2 md:row-start-1">
           <div>
             <h2 className="bar text-[12px]">SchoolYard sites</h2>
-            <ul className="mt-1 space-y-0.5">
+            <ul className="links mt-1 space-y-0.5">
               {REGIONS.map((r) =>
                 r.slug === slug ? (
                   <li key={r.slug} className="font-bold">

@@ -205,7 +205,7 @@ function Filters({ region, f }: { region: Region; f: ListingFilters }) {
             <input id="f-max" name="max_price" inputMode="decimal" defaultValue={dollars(f.maxPriceCents)} placeholder="max" className="w-full" />
           </div>
         </fieldset>
-        <div className="space-y-1">
+        <div className="space-y-2">
           <label className="flex items-center gap-1.5">
             <input type="checkbox" name="has_pic" value="1" defaultChecked={f.hasImage} /> has image
           </label>

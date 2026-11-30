@@ -1,8 +1,8 @@
 "use client";
 
 /**
- * Shrinks a photo in the browser before upload: max 1600px on the long side,
- * re-encoded as JPEG. This also strips EXIF metadata (including GPS location),
+ * Shrinks a photo in the browser before upload: max 1600px on the long side
+ * (smaller for thumbnails), re-encoded as JPEG. This also strips EXIF metadata (including GPS location),
  * which matters for photos taken in someone's dorm or apartment.
  */
 export async function resizeImage(file: File, maxSize = 1600, quality = 0.82): Promise<Blob> {

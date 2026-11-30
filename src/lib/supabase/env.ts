@@ -10,6 +10,11 @@ export const SUPABASE_KEY =
 
 export const PHOTO_BUCKET = "listing-photos";
 
+/** Small copy of each photo, uploaded next to it, for the gallery view: "0.jpg" -> "0.thumb.jpg". */
+export function thumbPath(storagePath: string): string {
+  return storagePath.replace(/\.jpg$/, ".thumb.jpg");
+}
+
 export function photoUrl(storagePath: string): string {
   return `${SUPABASE_URL}/storage/v1/object/public/${PHOTO_BUCKET}/${storagePath}`;
 }

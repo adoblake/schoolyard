@@ -8,8 +8,8 @@ import { getRegion, getSchoolName } from "@/lib/data";
 import { deleteListing } from "@/lib/listing-actions";
 import { formatListingPrice, parsePriceToCents } from "@/lib/listings";
 import { resizeImage } from "@/lib/resize-image";
-import { createClient } from "@/lib/supabase/client";
-import { PHOTO_BUCKET } from "@/lib/supabase/env";
+import { getClient } from "@/lib/supabase/client";
+import { PHOTO_BUCKET, thumbPath } from "@/lib/supabase/env";
 import { CONDITIONS, type Category, type Condition, type Listing } from "@/lib/types";
 
 type Draft = {
@@ -136,7 +136,7 @@ export function PostForm({
   };
 
   async function publish() {
-    const supabase = createClient();
+    const supabase = await getClient();
     setSubmitError(null);
     setStatus("publishing…");
 
@@ -170,10 +170,15 @@ export function PostForm({
     try {
       for (let i = 0; i < photos.length; i++) {
         setStatus(`uploading image ${i + 1} of ${photos.length}…`);
-        const blob = await resizeImage(photos[i].file);
         const path = `${userId}/${listingId}/${i}.jpg`;
-        const upload = await supabase.storage.from(PHOTO_BUCKET).upload(path, blob, { contentType: "image/jpeg" });
+        const [blob, thumb] = await Promise.all([resizeImage(photos[i].file), i === 0 ? resizeImage(photos[i].file, 600, 0.78) : null]);
+        const bucket = supabase.storage.from(PHOTO_BUCKET);
+        const [upload, thumbUpload] = await Promise.all([
+          bucket.upload(path, blob, { contentType: "image/jpeg", cacheControl: "31536000" }),
+          thumb ? bucket.upload(thumbPath(path), thumb, { contentType: "image/jpeg", cacheControl: "31536000" }) : null,
+        ]);
         if (upload.error) throw new Error(upload.error.message);
+        if (thumbUpload?.error) throw new Error(thumbUpload.error.message);
         const row = await supabase.from("listing_photos").insert({ listing_id: listingId, storage_path: path, position: i });
         if (row.error) throw new Error(row.error.message);
       }
